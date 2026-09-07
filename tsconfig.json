@@ -25,6 +25,8 @@
 		"credentials/**/*",
 		"nodes/**/*",
 		"nodes/**/*.json",
+		"services/**/*",
+		"utils/**/*",
 		"package.json",
 	],
 }

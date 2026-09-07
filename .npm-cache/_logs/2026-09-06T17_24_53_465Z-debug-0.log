@@ -1,0 +1,33 @@
+0 verbose cli C:\nvm4w\nodejs\node.exe C:\nvm4w\nodejs\node_modules\npm\bin\npm-cli.js
+1 info using npm@10.9.8
+2 info using node@v22.22.3
+3 silly config load:file:C:\Users\PC\AppData\Local\nvm\v22.22.3\node_modules\npm\npmrc
+4 warn config production Use `--omit=dev` instead.
+5 silly config load:file:D:\ALLCODE\n8n\zalo-node-oa\.npmrc
+6 silly config load:file:C:\Users\PC\.npmrc
+7 silly config load:file:C:\nvm4w\nodejs\etc\npmrc
+8 verbose title npm audit
+9 verbose argv "audit" "--production" "--cache" ".npm-cache"
+10 verbose logfile logs-max:10 dir:D:\ALLCODE\n8n\zalo-node-oa\.npm-cache\_logs\2026-09-06T17_24_53_465Z-
+11 verbose logfile D:\ALLCODE\n8n\zalo-node-oa\.npm-cache\_logs\2026-09-06T17_24_53_465Z-debug-0.log
+12 silly logfile done cleaning log files
+13 silly packumentCache heap:4345298944 maxSize:1086324736 maxEntrySize:543162368
+14 verbose stack Error: loadVirtual requires existing shrinkwrap file
+14 verbose stack     at Arborist.loadVirtual (C:\Users\PC\AppData\Local\nvm\v22.22.3\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\load-virtual.js:51:18)
+14 verbose stack     at async Arborist.audit (C:\Users\PC\AppData\Local\nvm\v22.22.3\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\index.js:241:14)
+14 verbose stack     at async Audit.auditAdvisories (C:\Users\PC\AppData\Local\nvm\v22.22.3\node_modules\npm\lib\commands\audit.js:69:5)
+14 verbose stack     at async Audit.exec (C:\Users\PC\AppData\Local\nvm\v22.22.3\node_modules\npm\lib\commands\audit.js:49:7)
+14 verbose stack     at async Npm.exec (C:\Users\PC\AppData\Local\nvm\v22.22.3\node_modules\npm\lib\npm.js:207:9)
+14 verbose stack     at async module.exports (C:\Users\PC\AppData\Local\nvm\v22.22.3\node_modules\npm\lib\cli\entry.js:74:5)
+15 error code ENOLOCK
+16 error audit This command requires an existing lockfile.
+17 error audit Try creating one first with: npm i --package-lock-only
+18 error audit Original error: loadVirtual requires existing shrinkwrap file
+19 silly unfinished npm timer audit 1788715494061
+20 verbose cwd D:\ALLCODE\n8n\zalo-node-oa
+21 verbose os Windows_NT 10.0.19045
+22 verbose node v22.22.3
+23 verbose npm  v10.9.8
+24 verbose exit 1
+25 verbose code 1
+26 error A complete log of this run can be found in: D:\ALLCODE\n8n\zalo-node-oa\.npm-cache\_logs\2026-09-06T17_24_53_465Z-debug-0.log

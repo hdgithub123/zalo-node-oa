@@ -1,0 +1,74 @@
+0 verbose cli C:\nvm4w\nodejs\node.exe C:\nvm4w\nodejs\node_modules\npm\bin\npm-cli.js
+1 info using npm@10.9.8
+2 info using node@v22.22.3
+3 silly config load:file:C:\Users\PC\AppData\Local\nvm\v22.22.3\node_modules\npm\npmrc
+4 silly config load:file:D:\ALLCODE\n8n\zalo-node-oa\.npmrc
+5 silly config load:file:C:\Users\PC\.npmrc
+6 silly config load:file:C:\nvm4w\nodejs\etc\npmrc
+7 verbose title npm pack
+8 verbose argv "pack" "--cache" ".npm-cache"
+9 verbose logfile logs-max:10 dir:D:\ALLCODE\n8n\zalo-node-oa\.npm-cache\_logs\2026-09-06T16_34_02_646Z-
+10 verbose logfile D:\ALLCODE\n8n\zalo-node-oa\.npm-cache\_logs\2026-09-06T16_34_02_646Z-debug-0.log
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:4345298944 maxSize:1086324736 maxEntrySize:543162368
+13 http fetch GET https://registry.npmjs.org/npm attempt 1 failed with EACCES
+14 notice
+15 notice 📦  n8n-nodes-zalo-oa-integration@0.5.15
+16 notice Tarball Contents
+17 notice 1.1kB LICENSE.md
+17 notice 16.8kB README.md
+17 notice 3.5kB dist/credentials/ZaloOAApi.credentials.js
+17 notice 266B dist/nodes/ZaloOA/ZaloOA.node.d.ts
+17 notice 94.3kB dist/nodes/ZaloOA/ZaloOA.node.js
+17 notice 49.4kB dist/nodes/ZaloOA/ZaloOA.node.js.map
+17 notice 548B dist/nodes/ZaloOA/ZaloOA.node.json
+17 notice 2.5kB dist/nodes/ZaloOA/ZaloOA.node.schema.json
+17 notice 319B dist/nodes/ZaloOA/zalooa.svg
+17 notice 160B dist/nodes/ZaloOA/ZaloOADescription.d.ts
+17 notice 57.2kB dist/nodes/ZaloOA/ZaloOADescription.js
+17 notice 33.4kB dist/nodes/ZaloOA/ZaloOADescription.js.map
+17 notice 269B dist/nodes/ZaloOAuth/ZaloOAuth.node.d.ts
+17 notice 11.8kB dist/nodes/ZaloOAuth/ZaloOAuth.node.js
+17 notice 7.0kB dist/nodes/ZaloOAuth/ZaloOAuth.node.js.map
+17 notice 319B dist/nodes/ZaloOAWebhook/zalooa.svg
+17 notice 273B dist/nodes/ZaloOAWebhook/ZaloOAWebhook.node.d.ts
+17 notice 11.9kB dist/nodes/ZaloOAWebhook/ZaloOAWebhook.node.js
+17 notice 5.0kB dist/nodes/ZaloOAWebhook/ZaloOAWebhook.node.js.map
+17 notice 591B dist/nodes/ZaloOAWebhook/ZaloOAWebhook.node.json
+17 notice 2.1kB dist/nodes/ZaloOAWebhook/ZaloOAWebhook.node.schema.json
+17 notice 276B dist/nodes/ZaloTokenRefresh/ZaloTokenRefresh.node.d.ts
+17 notice 4.1kB dist/nodes/ZaloTokenRefresh/ZaloTokenRefresh.node.js
+17 notice 2.7kB dist/nodes/ZaloTokenRefresh/ZaloTokenRefresh.node.js.map
+17 notice 1.5kB dist/services/sqliteTokenStore.service.d.ts
+17 notice 5.8kB dist/services/sqliteTokenStore.service.js
+17 notice 4.2kB dist/services/sqliteTokenStore.service.js.map
+17 notice 967B dist/services/zaloApi.service.d.ts
+17 notice 5.4kB dist/services/zaloApi.service.js
+17 notice 3.2kB dist/services/zaloApi.service.js.map
+17 notice 826B dist/services/zaloToken.service.d.ts
+17 notice 3.6kB dist/services/zaloToken.service.js
+17 notice 2.7kB dist/services/zaloToken.service.js.map
+17 notice 1.2kB dist/utils/constants.d.ts
+17 notice 1.5kB dist/utils/constants.js
+17 notice 435B dist/utils/constants.js.map
+17 notice 910B dist/utils/errors.d.ts
+17 notice 2.2kB dist/utils/errors.js
+17 notice 1.7kB dist/utils/errors.js.map
+17 notice 532B index.js
+17 notice 2.6kB package.json
+18 notice Tarball Details
+19 notice name: n8n-nodes-zalo-oa-integration
+20 notice version: 0.5.15
+21 notice filename: n8n-nodes-zalo-oa-integration-0.5.15.tgz
+22 notice package size: 44.3 kB
+23 notice unpacked size: 344.9 kB
+24 notice shasum: 9aee1fe7c110bd50b3857f60ad8a13e3e1562077
+25 notice integrity: sha512-06qu3wBcYcUln[...]WWTrhP1x3MAzw==
+26 notice total files: 41
+27 notice
+28 verbose cwd D:\ALLCODE\n8n\zalo-node-oa
+29 verbose os Windows_NT 10.0.19045
+30 verbose node v22.22.3
+31 verbose npm  v10.9.8
+32 verbose exit 0
+33 info ok

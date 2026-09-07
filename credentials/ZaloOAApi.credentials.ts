@@ -26,13 +26,50 @@ export class ZaloOAApi implements ICredentialType {
 			default: '',
 		},
 		{
+			displayName: 'Use OAuth Token Store',
+			name: 'useOAuthTokenStore',
+			type: 'boolean',
+			default: false,
+			description: 'Automatically load and refresh tokens saved by the Zalo OAuth node',
+		},
+		{
+			displayName: 'Account ID',
+			name: 'accountId',
+			type: 'string',
+			default: '',
+			description: 'Unique key used to store this OA token set',
+			displayOptions: {
+				show: {
+					useOAuthTokenStore: [true],
+				},
+			},
+		},
+		{
+			displayName: 'Token Database Path',
+			name: 'tokenDatabasePath',
+			type: 'string',
+			default: '',
+			placeholder: 'zalo-oauth-tokens.sqlite',
+			description: 'SQLite file used to persist OAuth tokens. Leave empty to use zalo-oauth-tokens.sqlite in the n8n working directory.',
+			displayOptions: {
+				show: {
+					useOAuthTokenStore: [true],
+				},
+			},
+		},
+		{
 			displayName: 'Access Token',
 			name: 'accessToken',
 			type: 'string',
 			default: '',
-			description: 'Official Account Access Token từ Zalo OA',
+			description: 'Official Account access token from Zalo OA',
 			typeOptions: {
 				password: true,
+			},
+			displayOptions: {
+				hide: {
+					useOAuthTokenStore: [true],
+				},
 			},
 		},
 		{
@@ -40,14 +77,18 @@ export class ZaloOAApi implements ICredentialType {
 			name: 'refreshToken',
 			type: 'string',
 			default: '',
-			description: 'Refresh Token để làm mới Access Token khi hết hạn',
+			description: 'Refresh token for manual token management',
 			typeOptions: {
 				password: true,
+			},
+			displayOptions: {
+				hide: {
+					useOAuthTokenStore: [true],
+				},
 			},
 		},
 	];
 
-	// Cách xác thực API request
 	authenticate: IAuthenticateGeneric = {
 		type: 'generic',
 		properties: {
@@ -57,7 +98,6 @@ export class ZaloOAApi implements ICredentialType {
 		},
 	};
 
-	// Kiểm tra credentials có hoạt động không
 	test: ICredentialTestRequest = {
 		request: {
 			baseURL: 'https://openapi.zalo.me/v3.0/oa',

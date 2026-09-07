@@ -3,7 +3,6 @@ import {
 	INodeExecutionData,
 	INodeType,
 	INodeTypeDescription,
-	NodeConnectionType,
 	NodeOperationError,
 } from 'n8n-workflow';
 
@@ -22,6 +21,7 @@ import {
  */
 
 import { zaloOAOperations, zaloOAFields } from './ZaloOADescription';
+import { getAccessTokenFromCredentials } from '../helpers';
 import axios from 'axios';
 import FormData from 'form-data';
 
@@ -37,8 +37,8 @@ export class ZaloOA implements INodeType {
 		defaults: {
 			name: 'Zalo OA',
 		},
-		inputs: [NodeConnectionType.Main],
-		outputs: [NodeConnectionType.Main],
+		inputs: ['main'],
+		outputs: ['main'],
 		credentials: [
 			{
 				name: 'zaloOAApi',
@@ -72,7 +72,7 @@ export class ZaloOA implements INodeType {
 		const credentials = await this.getCredentials('zaloOAApi');
 
 		// Lấy access token từ credentials
-		const accessToken = credentials.accessToken as string;
+		const accessToken = await getAccessTokenFromCredentials(this, credentials);
 		const baseUrl = 'https://openapi.zalo.me/v3.0/oa';
 
 		// Xử lý các operations khác nhau

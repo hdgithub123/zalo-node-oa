@@ -5,7 +5,6 @@ import {
 	INodeTypeDescription,
 	IWebhookFunctions,
 	IWebhookResponseData,
-	NodeConnectionType,
 	NodeOperationError,
 } from 'n8n-workflow';
 import * as crypto from 'crypto';
@@ -22,7 +21,7 @@ export class ZaloOAWebhook implements INodeType {
 			name: 'Zalo OA Webhook',
 		},
 		inputs: [],
-		outputs: [NodeConnectionType.Main],
+		outputs: ['main'],
 		credentials: [
 			{
 				name: 'zaloOAApi',
@@ -34,6 +33,7 @@ export class ZaloOAWebhook implements INodeType {
 				name: 'default',
 				httpMethod: 'POST',
 				responseMode: 'onReceived',
+				responseData: 'firstEntryJson',
 				path: 'webhook',
 			},
 		],

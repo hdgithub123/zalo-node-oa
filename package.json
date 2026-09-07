@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-zalo-oa-integration",
-  "version": "0.5.15",
+  "version": "0.5.17",
   "description": "Tích hợp Zalo Official Account API v3.0 vào n8n",
   "keywords": [
     "n8n-community-node-package",
@@ -37,9 +37,18 @@
   },
   "files": [
     "dist/credentials/ZaloOAApi.credentials.js",
+    "dist/nodes/helpers.d.ts",
+    "dist/nodes/helpers.js",
+    "dist/nodes/helpers.js.map",
     "dist/nodes/ZaloOA",
+    "dist/nodes/ZaloOAuth",
+    "dist/nodes/ZaloTokenRefresh",
     "dist/nodes/ZaloOAWebhook",
+    "dist/services",
+    "dist/utils",
     "dist/nodes/ZaloOA/ZaloOA.node.schema.json",
+    "dist/nodes/ZaloOAuth/ZaloOAuth.node.schema.json",
+    "dist/nodes/ZaloTokenRefresh/ZaloTokenRefresh.node.schema.json",
     "dist/nodes/ZaloOAWebhook/ZaloOAWebhook.node.schema.json"
   ],
   "n8n": {
@@ -49,10 +58,14 @@
     ],
     "nodes": [
       "dist/nodes/ZaloOA/ZaloOA.node.js",
+      "dist/nodes/ZaloOAuth/ZaloOAuth.node.js",
+      "dist/nodes/ZaloTokenRefresh/ZaloTokenRefresh.node.js",
       "dist/nodes/ZaloOAWebhook/ZaloOAWebhook.node.js"
     ],
     "nodeTypes": [
       "n8n-nodes-zalo-oa-integration.zaloOA",
+      "n8n-nodes-zalo-oa-integration.zaloOAuth",
+      "n8n-nodes-zalo-oa-integration.zaloTokenRefresh",
       "n8n-nodes-zalo-oa-integration.zaloOAWebhook"
     ]
   },
