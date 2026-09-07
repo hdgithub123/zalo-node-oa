@@ -15,6 +15,15 @@ export interface TokenRow {
 	refresh_token_expires_at: Date | null;
 }
 
+export interface TokenSummary {
+	account_id: string;
+	oa_id: string | null;
+	app_id: string;
+	access_token_expires_at: Date | null;
+	refresh_token_expires_at: Date | null;
+	updated_at: string | null;
+}
+
 export interface SaveTokenInput {
 	accountId: string;
 	oaId?: string;
@@ -35,6 +44,15 @@ interface RawTokenRow {
 	refresh_token: string;
 	access_token_expires_at: string | null;
 	refresh_token_expires_at: string | null;
+}
+
+interface RawTokenSummary {
+	account_id: string;
+	oa_id: string | null;
+	app_id: string;
+	access_token_expires_at: string | null;
+	refresh_token_expires_at: string | null;
+	updated_at: string | null;
 }
 
 export function resolveTokenDatabasePath(value?: string): string {
@@ -96,6 +114,33 @@ export class SqliteTokenStoreService {
 	public async getToken(accountId: string): Promise<TokenRow | null> {
 		const row = await this.get<RawTokenRow>('SELECT * FROM zalo_oauth_tokens WHERE account_id = ?', [accountId]);
 		return row ? this.mapRow(row) : null;
+	}
+
+	public async listTokens(): Promise<TokenSummary[]> {
+		const rows = await this.all<RawTokenSummary>(
+			`SELECT account_id,
+					oa_id,
+					app_id,
+					access_token_expires_at,
+					refresh_token_expires_at,
+					updated_at
+			 FROM zalo_oauth_tokens
+			 ORDER BY account_id`,
+		);
+		return rows.map((row) => ({
+			...row,
+			access_token_expires_at: row.access_token_expires_at ? new Date(row.access_token_expires_at) : null,
+			refresh_token_expires_at: row.refresh_token_expires_at ? new Date(row.refresh_token_expires_at) : null,
+		}));
+	}
+
+	public async deleteTokens(accountIds: string[]): Promise<number> {
+		if (accountIds.length === 0) {
+			return 0;
+		}
+
+		const placeholders = accountIds.map(() => '?').join(', ');
+		return this.run(`DELETE FROM zalo_oauth_tokens WHERE account_id IN (${placeholders})`, accountIds);
 	}
 
 	public async saveToken(input: SaveTokenInput): Promise<void> {
@@ -173,15 +218,15 @@ export class SqliteTokenStoreService {
 		});
 	}
 
-	private async run(sql: string, params: unknown[] = []): Promise<void> {
+	private async run(sql: string, params: unknown[] = []): Promise<number> {
 		const db = this.getDatabase();
-		await new Promise<void>((resolve, reject) => {
-			db.run(sql, params, (error) => {
+		return new Promise<number>((resolve, reject) => {
+			db.run(sql, params, function (error) {
 				if (error) {
 					reject(new ZaloNodeError('DATABASE_ERROR', `Token database query failed: ${error.message}`));
 					return;
 				}
-				resolve();
+				resolve(this.changes);
 			});
 		});
 	}
@@ -195,6 +240,19 @@ export class SqliteTokenStoreService {
 					return;
 				}
 				resolve(row);
+			});
+		});
+	}
+
+	private async all<T>(sql: string, params: unknown[] = []): Promise<T[]> {
+		const db = this.getDatabase();
+		return new Promise<T[]>((resolve, reject) => {
+			db.all(sql, params, (error, rows: T[]) => {
+				if (error) {
+					reject(new ZaloNodeError('DATABASE_ERROR', `Token database query failed: ${error.message}`));
+					return;
+				}
+				resolve(rows);
 			});
 		});
 	}

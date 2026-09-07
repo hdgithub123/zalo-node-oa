@@ -121,9 +121,15 @@ Neu muon chu dong refresh token, dung node:
 Zalo Token Refresh
 ```
 
+Chon operation:
+
+```text
+Refresh Access Token
+```
+
 Dien:
 
-- `Account ID`: account dang luu token, vi du `main-oa`.
+- `Account ID`: chon account dang luu token trong danh sach, vi du `main-oa`.
 - `Refresh Before Expiry`: mac dinh `5`.
 - `Refresh Before Unit`: `Minutes`, `Hours`, hoac `Days`.
 - `Force Refresh`: bat len neu muon ep refresh ngay ca khi access token van con han.
@@ -135,7 +141,41 @@ Output se co:
 - `refreshed`
 - `expiresAt`
 
-## 7. Luu Token Thu Cong
+## 7. Xem Danh Sach Token Da Luu
+
+Dung node:
+
+```text
+Zalo Token Refresh
+```
+
+Chon operation:
+
+```text
+List Stored Tokens
+```
+
+Node se tra ve danh sach token record dang co trong SQLite token store. Output chi hien thong tin dinh danh va thoi diem het han, khong tra ve `access_token`, `refresh_token`, hay `secret_key`.
+
+## 8. Xoa Token Da Luu
+
+Dung node:
+
+```text
+Zalo Token Refresh
+```
+
+Chon operation:
+
+```text
+Delete Stored Token
+```
+
+O `Tokens to Delete`, chon mot hoac nhieu `Account ID` can xoa. Day la multi-select, co the chon nhieu dong cung luc.
+
+Luu y: xoa token trong SQLite khong xoa credential n8n. Neu credential van bat `Use OAuth Token Store` nhung token da bi xoa, node `Zalo OA` se bao loi khong tim thay token cho `Account ID` do.
+
+## 9. Luu Token Thu Cong
 
 Neu da co san access token va refresh token, co the dung node `Zalo OAuth` voi operation:
 
@@ -154,7 +194,7 @@ Dien:
 
 Sau do node `Zalo OA` van co the tu dung va refresh token tu token store.
 
-## 8. Loi Thuong Gap
+## 10. Loi Thuong Gap
 
 ### Cannot find module '../helpers'
 
@@ -195,7 +235,7 @@ Neu dung Docker, dat `Token Database Path` vao thu muc persistent va co quyen gh
 /home/node/.n8n/zalo-oauth-tokens.sqlite
 ```
 
-## 9. Workflow Mau
+## 11. Workflow Mau
 
 Workflow thiet lap lan dau:
 
