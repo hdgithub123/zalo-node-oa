@@ -6,7 +6,7 @@ import {
 	INodeType,
 	INodeTypeDescription,
 } from 'n8n-workflow';
-import { toNodeOperationError } from '../../utils/errors';
+import { assertNotEmpty, toNodeOperationError } from '../../utils/errors';
 import { createTokenServices, getStringParameter, safeSuccessJson, secondsFromInterval } from '../helpers';
 
 export class ZaloTokenRefresh implements INodeType {
@@ -31,14 +31,14 @@ export class ZaloTokenRefresh implements INodeType {
 	};
 
 	description: INodeTypeDescription = {
-		displayName: 'Zalo Token Refresh',
+		displayName: 'Zalo OA Token Manager',
 		name: 'zaloTokenRefresh',
-		icon: 'fa:sync',
+		icon: 'fa:key',
 		group: ['transform'],
 		version: 1,
-		description: 'Refresh a stored Zalo OA access token by account ID',
+		description: 'Manage stored Zalo OA OAuth tokens',
 		defaults: {
-			name: 'Zalo Token Refresh',
+			name: 'Zalo OA Token Manager',
 		},
 		inputs: ['main'],
 		outputs: ['main'],
@@ -72,6 +72,12 @@ export class ZaloTokenRefresh implements INodeType {
 						value: 'deleteStoredToken',
 						description: 'Delete selected token records from the SQLite token store',
 						action: 'Delete stored token',
+					},
+					{
+						name: 'Save Tokens Manually',
+						value: 'saveTokensManually',
+						description: 'Save an existing access token and refresh token into the token store',
+						action: 'Save tokens manually',
 					},
 				],
 				default: 'refreshAccessToken',
@@ -147,6 +153,80 @@ export class ZaloTokenRefresh implements INodeType {
 					},
 				},
 			},
+			{
+				displayName: 'Account ID',
+				name: 'manualAccountId',
+				type: 'string',
+				default: '',
+				required: true,
+				description: 'Unique key used to store this OA token set',
+				displayOptions: {
+					show: {
+						operation: ['saveTokensManually'],
+					},
+				},
+			},
+			{
+				displayName: 'Access Token',
+				name: 'manualAccessToken',
+				type: 'string',
+				typeOptions: { password: true },
+				default: '',
+				required: true,
+				displayOptions: {
+					show: {
+						operation: ['saveTokensManually'],
+					},
+				},
+			},
+			{
+				displayName: 'Refresh Token',
+				name: 'manualRefreshToken',
+				type: 'string',
+				typeOptions: { password: true },
+				default: '',
+				required: true,
+				displayOptions: {
+					show: {
+						operation: ['saveTokensManually'],
+					},
+				},
+			},
+			{
+				displayName: 'Access Token Expires In Hours',
+				name: 'manualAccessTokenExpiresInHours',
+				type: 'number',
+				default: 25,
+				required: true,
+				displayOptions: {
+					show: {
+						operation: ['saveTokensManually'],
+					},
+				},
+			},
+			{
+				displayName: 'Refresh Token Expires In Days',
+				name: 'manualRefreshTokenExpiresInDays',
+				type: 'number',
+				default: 90,
+				required: true,
+				displayOptions: {
+					show: {
+						operation: ['saveTokensManually'],
+					},
+				},
+			},
+			{
+				displayName: 'OA ID',
+				name: 'oaId',
+				type: 'string',
+				default: '',
+				displayOptions: {
+					show: {
+						operation: ['saveTokensManually'],
+					},
+				},
+			},
 		],
 	};
 
@@ -194,6 +274,35 @@ export class ZaloTokenRefresh implements INodeType {
 								deletedAccountIds: tokensToDelete,
 							}),
 						);
+						continue;
+					}
+
+					if (operation === 'saveTokensManually') {
+						const appId = String(credentials.appId || '').trim();
+						const appSecret = String(credentials.secretKey || '').trim();
+						assertNotEmpty(appId, 'App ID');
+						assertNotEmpty(appSecret, 'Secret Key');
+
+						const accountId = getStringParameter(this, 'manualAccountId', itemIndex, 'Account ID');
+						const accessToken = getStringParameter(this, 'manualAccessToken', itemIndex, 'Access Token');
+						const refreshToken = getStringParameter(this, 'manualRefreshToken', itemIndex, 'Refresh Token');
+						const oaId = String(this.getNodeParameter('oaId', itemIndex, '')).trim();
+						const accessTokenHours = Number(this.getNodeParameter('manualAccessTokenExpiresInHours', itemIndex, 25));
+						const refreshTokenDays = Number(this.getNodeParameter('manualRefreshTokenExpiresInDays', itemIndex, 90));
+						const now = Date.now();
+
+						await services.tokenService.saveToken({
+							accountId,
+							oaId,
+							appId,
+							appSecret,
+							accessToken,
+							refreshToken,
+							accessTokenExpiresAt: new Date(now + accessTokenHours * 60 * 60 * 1000),
+							refreshTokenExpiresAt: new Date(now + refreshTokenDays * 24 * 60 * 60 * 1000),
+						});
+
+						returnData.push(safeSuccessJson({ success: true, accountId, oaId: oaId || null }));
 						continue;
 					}
 

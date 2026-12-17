@@ -7,7 +7,7 @@ Tai lieu nay huong dan cai package `n8n-nodes-zalo-oa-integration` vao n8n va du
 File package da tao:
 
 ```text
-D:\ALLCODE\n8n\zalo-node-oa\n8n-nodes-zalo-oa-integration-0.5.16.tgz
+D:\ALLCODE\n8n\zalo-node-oa\n8n-nodes-zalo-oa-integration-0.5.20.tgz
 ```
 
 Neu cai trong Docker, copy file `.tgz` vao container hoac mount thu muc chua file vao container n8n.
@@ -15,12 +15,12 @@ Neu cai trong Docker, copy file `.tgz` vao container hoac mount thu muc chua fil
 Vi du cai trong container:
 
 ```bash
-npm install /home/node/.n8n/custom/n8n-nodes-zalo-oa-integration-0.5.16.tgz
+npm install /home/node/.n8n/custom/n8n-nodes-zalo-oa-integration-0.5.20.tgz
 ```
 
 Sau khi cai xong, restart n8n.
 
-Neu truoc do da cai ban `0.5.15`, nen go ban cu truoc khi cai ban `0.5.16` de tranh n8n load cache node cu.
+Neu truoc do da cai ban cu, nen go ban cu truoc khi cai ban `0.5.20` de tranh n8n load cache node cu.
 
 ## 2. Credential Zalo OA API
 
@@ -118,7 +118,7 @@ Ban khong can nhap access token thu cong nua khi da bat `Use OAuth Token Store`.
 Neu muon chu dong refresh token, dung node:
 
 ```text
-Zalo Token Refresh
+Zalo OA Token Manager
 ```
 
 Chon operation:
@@ -146,7 +146,7 @@ Output se co:
 Dung node:
 
 ```text
-Zalo Token Refresh
+Zalo OA Token Manager
 ```
 
 Chon operation:
@@ -162,7 +162,7 @@ Node se tra ve danh sach token record dang co trong SQLite token store. Output c
 Dung node:
 
 ```text
-Zalo Token Refresh
+Zalo OA Token Manager
 ```
 
 Chon operation:
@@ -177,7 +177,7 @@ Luu y: xoa token trong SQLite khong xoa credential n8n. Neu credential van bat `
 
 ## 9. Luu Token Thu Cong
 
-Neu da co san access token va refresh token, co the dung node `Zalo OAuth` voi operation:
+Neu da co san access token va refresh token, co the dung node `Zalo OA Token Manager` voi operation:
 
 ```text
 Save Tokens Manually
@@ -203,7 +203,7 @@ Loi nay xay ra o ban package `0.5.15` vi file `dist/nodes/helpers.js` chua duoc 
 Dung file moi:
 
 ```text
-n8n-nodes-zalo-oa-integration-0.5.16.tgz
+n8n-nodes-zalo-oa-integration-0.5.20.tgz
 ```
 
 ### No Zalo token found for account ID
@@ -262,5 +262,5 @@ Workflow refresh chu dong neu can:
 
 ```text
 Schedule Trigger
-  -> Zalo Token Refresh
+  -> Zalo OA Token Manager: Refresh Access Token
 ```

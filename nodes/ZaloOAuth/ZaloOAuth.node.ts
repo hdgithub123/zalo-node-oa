@@ -15,7 +15,7 @@ export class ZaloOAuth implements INodeType {
 		icon: 'fa:key',
 		group: ['transform'],
 		version: 1,
-		description: 'Generate Zalo OA authorization URLs and save OAuth tokens',
+		description: 'Generate Zalo OA authorization URLs and exchange OAuth authorization codes',
 		defaults: {
 			name: 'Zalo OAuth',
 		},
@@ -36,7 +36,6 @@ export class ZaloOAuth implements INodeType {
 				options: [
 					{ name: 'Generate Authorization URL', value: 'generateAuthorizationUrl', action: 'Generate authorization URL' },
 					{ name: 'Exchange Authorization Code', value: 'exchangeAuthorizationCode', action: 'Exchange authorization code' },
-					{ name: 'Save Tokens Manually', value: 'saveTokensManually', action: 'Save tokens manually' },
 				],
 				default: 'generateAuthorizationUrl',
 			},
@@ -54,11 +53,6 @@ export class ZaloOAuth implements INodeType {
 				type: 'string',
 				default: '',
 				required: true,
-				displayOptions: {
-					hide: {
-						operation: ['saveTokensManually'],
-					},
-				},
 			},
 			{
 				displayName: 'Code Challenge',
@@ -109,63 +103,13 @@ export class ZaloOAuth implements INodeType {
 				},
 			},
 			{
-				displayName: 'Access Token',
-				name: 'manualAccessToken',
-				type: 'string',
-				typeOptions: { password: true },
-				default: '',
-				required: true,
-				displayOptions: {
-					show: {
-						operation: ['saveTokensManually'],
-					},
-				},
-			},
-			{
-				displayName: 'Refresh Token',
-				name: 'manualRefreshToken',
-				type: 'string',
-				typeOptions: { password: true },
-				default: '',
-				required: true,
-				displayOptions: {
-					show: {
-						operation: ['saveTokensManually'],
-					},
-				},
-			},
-			{
-				displayName: 'Access Token Expires In Hours',
-				name: 'manualAccessTokenExpiresInHours',
-				type: 'number',
-				default: 25,
-				required: true,
-				displayOptions: {
-					show: {
-						operation: ['saveTokensManually'],
-					},
-				},
-			},
-			{
-				displayName: 'Refresh Token Expires In Days',
-				name: 'manualRefreshTokenExpiresInDays',
-				type: 'number',
-				default: 90,
-				required: true,
-				displayOptions: {
-					show: {
-						operation: ['saveTokensManually'],
-					},
-				},
-			},
-			{
 				displayName: 'OA ID',
 				name: 'oaId',
 				type: 'string',
 				default: '',
 				displayOptions: {
 					show: {
-						operation: ['exchangeAuthorizationCode', 'saveTokensManually'],
+						operation: ['exchangeAuthorizationCode'],
 					},
 				},
 			},
@@ -208,29 +152,6 @@ export class ZaloOAuth implements INodeType {
 				assertNotEmpty(appSecret, 'Secret Key');
 				const services = await createTokenServices(credentials);
 				try {
-					if (operation === 'saveTokensManually') {
-						const accessToken = getStringParameter(this, 'manualAccessToken', itemIndex, 'Access Token');
-						const refreshToken = getStringParameter(this, 'manualRefreshToken', itemIndex, 'Refresh Token');
-						const oaId = String(this.getNodeParameter('oaId', itemIndex, '')).trim();
-						const accessTokenHours = Number(this.getNodeParameter('manualAccessTokenExpiresInHours', itemIndex, 25));
-						const refreshTokenDays = Number(this.getNodeParameter('manualRefreshTokenExpiresInDays', itemIndex, 90));
-						const now = Date.now();
-
-						await services.tokenService.saveToken({
-							accountId,
-							oaId,
-							appId,
-							appSecret,
-							accessToken,
-							refreshToken,
-							accessTokenExpiresAt: new Date(now + accessTokenHours * 60 * 60 * 1000),
-							refreshTokenExpiresAt: new Date(now + refreshTokenDays * 24 * 60 * 60 * 1000),
-						});
-
-						returnData.push(safeSuccessJson({ success: true, accountId, oaId: oaId || null }));
-						continue;
-					}
-
 					const authorizationCode = getStringParameter(this, 'authorizationCode', itemIndex, 'Authorization Code');
 					const codeVerifier = getStringParameter(this, 'codeVerifier', itemIndex, 'Code Verifier');
 					const oaId = String(this.getNodeParameter('oaId', itemIndex, '')).trim();
